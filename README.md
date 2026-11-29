@@ -18,7 +18,7 @@ Se conserva la última revisión de cada versión (por ejemplo, la 3.5.3 de la s
 
 | Versión | Instalador | Portable |
 |---|---|---|
-| **4.7.2** (última) | [Setup-v4.7.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.2/myVisor3D-Setup-v4.7.2.exe) | [v4.7.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.2/myVisor3D-v4.7.2-win-x64.zip) |
+| **4.7.3** (última) | [Setup-v4.7.3.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.3/myVisor3D-Setup-v4.7.3.exe) | [v4.7.3-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.3/myVisor3D-v4.7.3-win-x64.zip) |
 | 4.6.2 | [Setup-v4.6.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-Setup-v4.6.2.exe) | [v4.6.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-v4.6.2-win-x64.zip) |
 | 4.5.1 | [Setup-v4.5.1.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.5.1/myVisor3D-Setup-v4.5.1.exe) | [v4.5.1-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.5.1/myVisor3D-v4.5.1-win-x64.zip) |
 | 4.4.2 | [Setup-v4.4.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.4.2/myVisor3D-Setup-v4.4.2.exe) | [v4.4.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.4.2/myVisor3D-v4.4.2-win-x64.zip) |
@@ -39,9 +39,11 @@ Se conserva la última revisión de cada versión (por ejemplo, la 3.5.3 de la s
 
 **Requisitos:** Windows 10 u 11 de 64 bits y una tarjeta gráfica con WebGL 2. No hace falta ser
 administrador ni tener conexión. Usa Microsoft Edge WebView2, que ya viene con Windows; si faltara,
-el programa lo avisa. El **RayTracing** necesita además **Blender 4.2 o posterior** (gratuito; no viene
-con myVisor3D): renderiza con Cycles, con la tarjeta gráfica si puede. Si no está instalado, el programa
-ayuda a indicarlo o a instalarlo.
+el programa lo avisa. El **RayTracing** renderiza con **Cycles**, que necesita **Blender 4.2 o posterior**
+(gratuito; no viene con myVisor3D), o con **Arnold**, que necesita Arnold de Autodesk (`kick.exe`, con su
+licencia: viene con MAXtoA en 3ds Max, MtoA en Maya, etc.), o con los dos para compararlos; los dos usan la
+tarjeta gráfica si pueden (Arnold GPU, con una NVIDIA). Si falta Blender, el programa ofrece instalarlo; si
+falta Arnold, explica de dónde sale y ayuda a indicar dónde está.
 
 ## Instalar
 
