@@ -25,6 +25,21 @@ lo que respecta a esos componentes.
   cycles_server.py      -            GPL-2.0+       apartado 7 de este txt
     (RayTracing; Blender
     no se incluye)
+  OpenEXR y TinyEXR     -            BSD 3 cláus.   apartado 9 de este txt
+  UTIF.js               -            MIT            apartado 10 de este txt
+  fflate                0.8.2        MIT            apartado 11 de este txt
+  Tablas LTC (focos     -            BSD (tipo)     apartado 12 de este txt
+    superficiales)
+  earcut                2.2.4        ISC            apartado 13 de este txt
+  tga-js                -            MIT            apartado 14 de este txt
+  Geometric Tools       -            Boost 1.0      apartado 15 de este txt
+  PDF.js, model-viewer, -            Apache 2.0     apartados 8 y 16
+    Filament, glTF
+    Sample Viewer y
+    AssemblyScript
+
+Los de los apartados 9 a 16 no son archivos aparte: son código o datos que van dentro de three.js o del
+propio programa (web/dist/app.js).
 
 THIRD-PARTY-NOTICES.txt y WebView2-NOTICE.txt se instalan junto a myVisor3D.exe, tanto en el
 instalador como en la versión portable (build.ps1 copia el primero y el NOTICE.txt del SDK de
@@ -143,6 +158,7 @@ No exige atribución; se cita por cortesía.
 christmas_photo_studio_01, clarens_midday, ehingen_hillside, golden_bay, gum_trees,
 historic_cloister_passage, kloofendal_43d_clear, lauter_waterfall, meadow, mossy_forest,
 penguin_museum, small_cave, snowy_hillside_02 y sundowner_overlook (versiones de 2K en EXR).
+El visor web lleva seis de ellos, reducidos a 1024 x 512 en formato .hdr.
 
 
 7. Cycles (Blender) y cycles_server.py — GPL-2.0-or-later
@@ -164,8 +180,8 @@ Cycles y solo se comunica con Blender como un programa aparte, por archivos y po
 estándar.
 
 
-8. Texto de la licencia Apache 2.0 (decodificador Draco)
---------------------------------------------------------
+8. Texto de la licencia Apache 2.0 (decodificador Draco y componentes del apartado 16)
+--------------------------------------------------------------------------------------
 
                                  Apache License
                            Version 2.0, January 2004
@@ -343,3 +359,341 @@ estándar.
       of your accepting any such warranty or additional liability.
 
    END OF TERMS AND CONDITIONS
+
+
+9. OpenEXR y TinyEXR — BSD de 3 cláusulas
+-----------------------------------------
+https://openexr.com — https://github.com/syoyo/tinyexr
+El lector de EXR (web/src/vendor/EXRLoader.js, copia modificada del EXRLoader de three.js r170, y sus
+núcleos en WebAssembly, web/src/wasm/exr.ts) se basa en OpenEXR y en TinyEXR.
+
+Copyright (c) 2014 - 2017, Syoyo Fujita
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of the Syoyo Fujita nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL <COPYRIGHT HOLDER> BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+TinyEXR contains some OpenEXR code, which is licensed under:
+
+Copyright (c) 2002, Industrial Light & Magic, a division of Lucas
+Digital Ltd. LLC
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+*       Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+*       Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+*       Neither the name of Industrial Light & Magic nor the names of
+its contributors may be used to endorse or promote products derived
+from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+10. UTIF.js — MIT
+-----------------
+https://github.com/photopea/UTIF.js
+Va incluido en el programa, tal como lo distribuye three.js (examples/jsm/libs), para leer los TIFF con
+compresión JPEG y otros poco habituales. Lleva dentro el decodificador JPEG de PDF.js (apartado 16).
+
+MIT License
+
+Copyright (c) 2017 Photopea
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+11. fflate 0.8.2 — MIT
+----------------------
+https://github.com/101arrowz/fflate
+Va incluido en el programa, sin modificar, tal como lo distribuye three.js (examples/jsm/libs), para
+descomprimir FBX, EXR, TIFF y USDZ.
+
+MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+12. Linearly Transformed Cosines (focos superficiales) — BSD de tipo
+--------------------------------------------------------------------
+https://github.com/selfshadow/ltc_code
+Las tablas y los sombreadores de los focos superficiales de three.js (RectAreaLight) proceden de este
+trabajo: "Real-Time Polygonal-Light Shading with Linearly Transformed Cosines", Eric Heitz, Jonathan Dupuy,
+Stephen Hill y David Neubelt, ACM Transactions on Graphics (Proceedings of ACM SIGGRAPH 2016) 35(4), 2016.
+
+Copyright (c) 2017, Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+* If you use (or adapt) the source code in your own work, please include a 
+  reference to the paper:
+
+  Real-Time Polygonal-Light Shading with Linearly Transformed Cosines.
+  Eric Heitz, Jonathan Dupuy, Stephen Hill and David Neubelt.
+  ACM Transactions on Graphics (Proceedings of ACM SIGGRAPH 2016) 35(4), 2016.
+  Project page: https://eheitzresearch.wordpress.com/415-2/
+
+* Redistributions of source code must retain the above copyright notice, this
+  list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice,
+  this list of conditions and the following disclaimer in the documentation
+  and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+13. earcut 2.2.4 — ISC
+----------------------
+https://github.com/mapbox/earcut
+three.js incluye una adaptación para dividir polígonos en triángulos.
+
+ISC License
+
+Copyright (c) 2016, Mapbox
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+14. tga-js — MIT
+----------------
+https://github.com/vthibault/tga.js — Autor: Vincent Thibault. Licencia MIT.
+El lector de TGA de three.js (TGALoader) se basa en el código de este autor. Su proyecto declara la licencia
+MIT en el README y en package.json, sin un archivo de licencia propio; el texto de la licencia MIT está en el
+apartado 2.
+
+
+15. Geometric Tools — Boost Software License 1.0
+------------------------------------------------
+https://www.geometrictools.com — David Eberly, Geometric Tools, Redmond WA 98052
+three.js incluye una adaptación de dos de sus cálculos (distancia de un rayo a un segmento y corte de un rayo
+con un triángulo).
+
+Copyright (c) 1998-2018 David Eberly, Geometric Tools
+
+Boost Software License - Version 1.0 - August 17th, 2003
+
+Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the "Software") to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:
+
+The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+16. Otros componentes con licencia Apache 2.0
+---------------------------------------------
+El texto de la licencia Apache 2.0 está en el apartado 8. Todos van adaptados por three.js o por UTIF.js, o
+compilados, y no en su forma original.
+
+  - PDF.js (https://github.com/mozilla/pdf.js), Copyright 2014 Mozilla Foundation: decodificador JPEG
+    que lleva dentro UTIF.js.
+  - model-viewer (https://github.com/google/model-viewer), Copyright 2021 Google LLC: entorno de estudio
+    integrado (RoomEnvironment de three.js).
+  - Filament (https://github.com/google/filament), Copyright The Android Open Source Project: tono AgX y
+    parte del cálculo de los materiales de three.js.
+  - glTF Sample Viewer (https://github.com/KhronosGroup/glTF-Sample-Viewer), The Khronos Group Inc.:
+    cálculo de la transmisión de three.js.
+  - AssemblyScript (https://github.com/AssemblyScript/assemblyscript), The AssemblyScript Authors: partes
+    de su biblioteca estándar compiladas en los núcleos WebAssembly del programa (web/src/wasm). Su
+    archivo NOTICE dice:
+
+    The following authors have all licensed their contributions to AssemblyScript
+    under the licensing terms detailed in LICENSE:
+
+    * Daniel Wirtz <dcode@dcode.io>
+    * Max Graey <maxgraey@gmail.com>
+    * Igor Sbitnev <PinkaminaDianePie@gmail.com>
+    * Norton Wang <me@nortonwang.com>
+    * Alan Pierce <alangpierce@gmail.com>
+    * Palmer <pengliao@live.cn>
+    * Linus Unnebäck <linus@folkdatorn.se>
+    * Joshua Tenner <tenner.joshua@gmail.com>
+    * Nidin Vinayakan <01@01alchemist.com>
+    * Aaron Turner <aaron@aaronthedev.com>
+    * Willem Wyndham <willem@cs.umd.edu>
+    * Bowen Wang <bowen@nearprotocol.com>
+    * Emil Laine <laine.emil@gmail.com>
+    * Stephen Paul Weber <stephen.weber@shopify.com>
+    * Jay Phelps <hello@jayphelps.com>
+    * jhwgh1968 <jhwgh1968@protonmail.com>
+    * Jeffrey Charles <jeffreycharles@gmail.com>
+    * Vladimir Tikhonov <reg@tikhonov.by>
+    * Duncan Uszkay <duncan.uszkay@shopify.com>
+    * Surma <surma@surma.dev>
+    * Julien Letellier <letellier.julien@gmail.com>
+    * Guido Zuidhof <me@guido.io>
+    * ncave <777696+ncave@users.noreply.github.com>
+    * Andrew Davis <pulpdrew@gmail.com>
+    * Maël Nison <nison.mael@gmail.com>
+    * Valeria Viana Gusmao <valeria.viana.gusmao@gmail.com>
+    * Gabor Greif <ggreif@gmail.com>
+    * Martin Fredriksson <martin.fredriksson@vikinganalytics.se>
+    * forcepusher <bionitsoup@gmail.com>
+    * Piotr Oleś <piotrek.oles@gmail.com>
+    * Saúl Cabrera <saulecabrera@gmail.com>
+    * Chance Snow <git@chancesnow.me>
+    * Peter Salomonsen <petersalomonsen@runbox.com>
+    * ookangzheng <git-ed@runbox.no>
+    * yjhmelody <yjh465402634@gmail.com>
+    * bnbarak <bn.barak@gmail.com>
+    * Colin Eberhardt <colin.eberhardt@gmail.com>
+    * Ryan Pivovar <ryanpivovar@gmail.com>
+    * Roman F. <70765447+romdotdog@users.noreply.github.com>
+    * Joe Pea <trusktr@gmail.com>
+    * Felipe Gasper <FGasper@users.noreply.github.com>
+    * Congcong Cai <congcongcai0907@163.com>
+    * mooooooi <emwings@outlook.com>
+    * Yasushi Ando <andyjpn@gmail.com>
+    * Syed Jafri <syed@metalpay.co>
+    * Peter Hayman <peteyhayman@gmail.com>
+    * ApsarasX <apsarax@outlook.com>
+    * Adrien Zinger <zinger.ad@gmail.com>
+    * Ruixiang Chen <xiang19890319@gmail.com>
+    * Daniel Salvadori <danaugrs@gmail.com>
+    * Jairus Tanaka <me@jairus.dev>
+    * CountBleck <Mr.YouKnowWhoIAm@protonmail.com>
+    * Abdul Rauf <abdulraufmujahid@gmail.com>
+    * Bach Le <bach@bullno1.com>
+    * Xinquan Xu <xinquan0203@163.com>
+    * Matt Johnson-Pint <mattjohnsonpint@gmail.com>
+    * Fabián Heredia Montiel <fabianhjr@users.noreply.github.com>
+    * Jonas Minnberg <sasq64@gmail.com>
+    * Kam Chehresa <kaz.che@gmail.com>
+    * Mopsgamer <79159094+Mopsgamer@users.noreply.github.com>
+    * EDM115 <github@edm115.dev>
+    * Weixie Cui <cuiweixie@gmail.com>
+
+    Portions of this software are derived from third-party works licensed under
+    the following terms:
+
+    * TypeScript: https://github.com/Microsoft/TypeScript
+
+      Copyright (c) Microsoft Corporation
+      Apache License, Version 2.0 (https://opensource.org/licenses/Apache-2.0)
+
+    * Binaryen: https://github.com/WebAssembly/binaryen
+
+      Copyright (c) WebAssembly Community Group participants
+      Apache License, Version 2.0 (https://opensource.org/licenses/Apache-2.0)
+
+    * musl libc: http://www.musl-libc.org
+
+      Copyright (c) Rich Felker, et al.
+      The MIT License (https://opensource.org/licenses/MIT)
+
+    * V8: https://developers.google.com/v8/
+
+      Copyright (c) the V8 project authors
+      The 3-Clause BSD License (https://opensource.org/licenses/BSD-3-Clause)
+
+    * Arm Optimized Routines: https://github.com/ARM-software/optimized-routines
+
+      Copyright (c) Arm Limited
+      The MIT License (https://opensource.org/licenses/MIT)

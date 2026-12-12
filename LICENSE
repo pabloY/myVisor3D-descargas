@@ -43,6 +43,11 @@ libre: el autor conserva la titularidad y todos los derechos de explotación.
      con Blender como proceso aparte
    - Decodificador Draco (licencia Apache 2.0) y decodificador meshoptimizer
      (licencia MIT), los que trae three.js para los glTF comprimidos
+   - Código y datos de otros autores que van dentro de three.js o del propio
+     programa: OpenEXR y TinyEXR, UTIF.js, fflate, Linearly Transformed
+     Cosines, earcut, tga-js, Geometric Tools, PDF.js, model-viewer, Filament,
+     glTF Sample Viewer y AssemblyScript (licencias BSD, MIT, ISC, Boost 1.0 y
+     Apache 2.0)
    - SDK de WebView2 de Microsoft (licencia de tipo BSD)
    - Entornos HDRI de Poly Haven (licencia CC0 1.0, dominio público)
    Los textos completos de esas licencias se incluyen en la distribución, en
