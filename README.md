@@ -19,7 +19,8 @@ dos últimas versiones publicadas.
 
 | Versión | Instalador | Portable |
 |---|---|---|
-| **4.9.0** (última) | [Setup-v4.9.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-Setup-v4.9.0.exe) | [v4.9.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-v4.9.0-win-x64.zip) |
+| **4.9.1** (última) | [Setup-v4.9.1.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.1/myVisor3D-Setup-v4.9.1.exe) | [v4.9.1-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.1/myVisor3D-v4.9.1-win-x64.zip) |
+| 4.9.0 | [Setup-v4.9.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-Setup-v4.9.0.exe) | [v4.9.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-v4.9.0-win-x64.zip) |
 | 4.8.3 | [Setup-v4.8.3.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-Setup-v4.8.3.exe) | [v4.8.3-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-v4.8.3-win-x64.zip) |
 | 4.7.9 | [Setup-v4.7.9.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.9/myVisor3D-Setup-v4.7.9.exe) | [v4.7.9-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.9/myVisor3D-v4.7.9-win-x64.zip) |
 | 4.6.2 | [Setup-v4.6.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-Setup-v4.6.2.exe) | [v4.6.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-v4.6.2-win-x64.zip) |
