@@ -30,8 +30,11 @@ alojamiento de archivos: no necesita programas en el servidor ni bases de datos.
 Con una etiqueta, en el HTML de tu página. El visor se carga del repositorio oficial de descargas: de
 tu parte solo hace falta la escena.
 
-   <script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.0.0/visor-web/myvisor3d.js"></script>
+   <script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.1.0/visor-web/myvisor3d.js"></script>
    <my-visor3d src="escena.mvscene"></my-visor3d>
+
+Una escena cifrada (la casilla «Cifrar» al guardarla) se incrusta igual, pero necesita el visor 1.1.0 o
+posterior: con visor-1.0.0 no se abre.
 
 Si has subido la carpeta del visor a tu web, el <script> apunta a ella:
 
@@ -64,6 +67,8 @@ comprobar cómo se verá antes de publicarlo.
 --------------------
 - No funciona con doble clic sobre el archivo: los navegadores solo cargan estos archivos desde una web
   (https:// o un servidor en tu equipo, http://localhost).
+- Una escena cifrada solo se ve en una página https:// (o en http://localhost): en una web con http://
+  sin s, el navegador no deja descifrarla. Las escenas sin cifrar se ven en las dos.
 - Si la escena está en otro dominio que el visor, ese servidor tiene que permitirlo (CORS):
      Access-Control-Allow-Origin: *
   GitHub lo permite (el enlace «Raw» del archivo, en raw.githubusercontent.com). OneDrive y SharePoint
@@ -74,8 +79,9 @@ comprobar cómo se verá antes de publicarlo.
   img-src y connect-src, y 'wasm-unsafe-eval' en script-src para los modelos comprimidos. Los estilos en
   línea no hacen falta.
 - Lo que está dentro del .mvscene (modelo, texturas, HDRI) lo descarga quien visita la página, y se puede
-  extraer. Publica solo lo que sea tuyo o tenga una licencia que lo permita, y rellena el autor, la
-  licencia y los créditos al guardar: el visor los muestra en Información.
+  extraer. Cifrar la escena lo dificulta, pero no lo impide. Publica solo lo que sea tuyo o tenga una
+  licencia que lo permita, y rellena el autor, la licencia y los créditos al guardar: el visor los
+  muestra en Información.
 
 
 4. GUARDAR CÓMO SE VE
@@ -117,9 +123,13 @@ cargar al llegar a ellas.
 --------------
 El visor explica el motivo con un código:
    E...   la escena no cumple el formato (docs/formato-escena/ESPECIFICACION.md lo detalla)
+   E110   escena cifrada de una versión que este visor no conoce: hace falta uno más nuevo
+   E111   escena cifrada dañada
+   E112   escena cifrada cortada: falta el final del archivo
    D901   el navegador no puede dibujar en 3D
    D902   no hay memoria gráfica suficiente
    D903   no se ha podido descargar: dirección, conexión o CORS
+   D904   escena cifrada en una página sin https://
 
 
 7. LICENCIAS
