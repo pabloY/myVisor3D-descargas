@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor de escenas · myVisor3D</title>
+<style>
+	html, body { height: 100%; margin: 0; background: transparent; overflow: hidden; }
+	my-visor3d { height: 100%; min-height: 0; aspect-ratio: auto; }
+	#choose { position: fixed; inset: 0; display: grid; place-items: center; background: #2a2a2e; color: #ececf0; font: 15px/1.5 system-ui, "Segoe UI", sans-serif; }
+	#choose[hidden] { display: none; }
+	#choose label { display: block; max-width: 420px; margin: 16px; padding: 30px 34px; border: 2px dashed #6a6a74; border-radius: 12px; text-align: center; cursor: pointer; }
+	#choose label:hover, #choose.over label { border-color: #f0883e; }
+	#choose label:focus-within { outline: 2px solid #f0883e; outline-offset: 3px; }
+	#choose input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+	#choose small { color: #a9a9b4; }
+</style>
+</head>
+<body>
+<!-- Página para incrustar una escena con un iframe: visor.html?scene=escena.mvscene
+     Sin scene, deja abrir un .mvscene del equipo (no se envía a ningún sitio) -->
+<my-visor3d></my-visor3d>
+<div id="choose" hidden>
+	<label>
+		<strong>Arrastra aquí un archivo .mvscene</strong><br>o haz clic para elegirlo<br>
+		<small>Se abre en este navegador; no se envía a ningún sitio.</small>
+		<input type="file" accept=".mvscene">
+	</label>
+</div>
+<script type="module" src="myvisor3d.js"></script>
+<script type="module">
+	const viewer = document.querySelector( 'my-visor3d' ), choose = document.getElementById( 'choose' );
+	const scene = new URLSearchParams( location.search ).get( 'scene' );
+	if ( scene ) viewer.src = scene;
+	else {
+
+		const open = ( file ) => {
+
+			if ( ! file ) return;
+			choose.hidden = true;
+			document.title = file.name;
+			viewer.open( file );
+
+		};
+		choose.hidden = false;
+		choose.querySelector( 'input' ).addEventListener( 'change', ( e ) => open( e.target.files[ 0 ] ) );
+		addEventListener( 'dragover', ( e ) => {
+
+			e.preventDefault();
+			choose.classList.add( 'over' );
+
+		} );
+		addEventListener( 'dragleave', () => choose.classList.remove( 'over' ) );
+		addEventListener( 'drop', ( e ) => {
+
+			e.preventDefault();
+			choose.classList.remove( 'over' );
+			open( e.dataTransfer.files[ 0 ] );
+
+		} );
+
+	}
+</script>
+</body>
+</html>

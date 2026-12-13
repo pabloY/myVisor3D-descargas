@@ -20,6 +20,21 @@ libre: el autor conserva la titularidad y todos los derechos de explotación.
    e) usar el nombre o los logotipos del proyecto para promocionar productos
       derivados sin permiso.
 
+2 BIS. VISOR WEB
+   El autor autoriza, sin coste, a incrustar el visor web de escenas
+   .mvscene (los archivos de la carpeta visor-web: myvisor3d.js,
+   visor.html, la carpeta hdri, LICENSE.txt y THIRD-PARTY-NOTICES.txt) en
+   cualquier página web, personal, educativa o profesional, y a alojar
+   copias de esos archivos para ello, cargándolos desde el repositorio
+   oficial de descargas o desde otra web, siempre que:
+   a) los archivos se usen tal cual, sin modificarlos;
+   b) cada copia lleve LICENSE.txt y THIRD-PARTY-NOTICES.txt junto al
+      visor;
+   c) el visor no se venda, alquile ni sublicencie, ni se cobre por usarlo.
+   Es una excepción a la letra c) del punto 2; el resto de esta licencia
+   se aplica también al visor web. Las escenas que se enseñan con él son
+   de sus autores: esta licencia no da ni quita derechos sobre ellas.
+
 3. INGENIERÍA INVERSA
    No se permite descompilar, desensamblar ni aplicar ingeniería inversa al
    programa, salvo en la medida en que la ley aplicable lo permita de forma

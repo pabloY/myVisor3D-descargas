@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo de página con una escena 3D</title>
+<style>
+	/* Estilos de la página, no del visor */
+	body { margin: 0; background: #f6f5f2; color: #26262b; font: 17px/1.65 Georgia, serif; }
+	main { max-width: 760px; margin: 0 auto; padding: 48px 20px 96px; }
+	h1 { font-size: 34px; line-height: 1.2; margin: 0 0 8px; }
+	h2 { margin: 44px 0 8px; }
+	pre { overflow-x: auto; padding: 14px 16px; border-radius: 8px; background: #e9e7e1; font: 14px/1.5 ui-monospace, Consolas, monospace; }
+	my-visor3d, iframe { margin: 24px 0; border-radius: 10px; overflow: hidden; }
+	iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+	figcaption { margin-top: -14px; font-size: 15px; color: #6b6a66; }
+	figure { margin: 0; }
+</style>
+<script type="module" src="myvisor3d.js"></script>
+</head>
+<body>
+<main>
+	<h1>Una página cualquiera con una escena 3D</h1>
+	<p>Este texto hace de artículo. La escena de abajo se descarga cuando se acerca a la pantalla, y la rueda del ratón sigue moviendo la página hasta que se hace clic en ella.</p>
+
+	<h2>Con una etiqueta</h2>
+	<figure>
+		<my-visor3d src="ejemplo.mvscene"></my-visor3d>
+		<figcaption>Prueba las capas, las vistas y la luz con los botones de abajo a la derecha.</figcaption>
+	</figure>
+	<p>Se escribe así:</p>
+	<pre>&lt;script type="module" src="visor-web/myvisor3d.js">&lt;/script>
+&lt;my-visor3d src="escena.mvscene">&lt;/my-visor3d></pre>
+	<p>El visor ocupa el ancho disponible con proporción 16:9. Se cambia con CSS, como una imagen.</p>
+
+	<h2>Con un iframe</h2>
+	<p>Para las webs que no dejan poner <code>&lt;script></code> pero sí incrustar otra página:</p>
+	<iframe src="visor.html?scene=ejemplo.mvscene" title="Escena 3D de ejemplo" allow="fullscreen" loading="lazy"></iframe>
+	<pre>&lt;iframe src="visor-web/visor.html?scene=escena.mvscene"
+        title="Escena 3D" allow="fullscreen" loading="lazy">&lt;/iframe></pre>
+	<p>Aquí termina la página. Al volver arriba, la escena sigue como la dejaste.</p>
+</main>
+</body>
+</html>

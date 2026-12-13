@@ -72,6 +72,22 @@ mover focos; ajustar y sustituir texturas por material y tile UDIM; ver el model
 **RayTracing** (`T`, con Cycles de Blender) y **guardar** (`Ctrl+S`) en FBX, OBJ, GLB, USD, USDZ, Arnold
 (`.ass`), 3ds Max (`.max`) o `.mvscene` (la escena completa en un solo archivo). Los atajos de teclado están al final del panel lateral.
 
+## Visor web para incrustar escenas
+
+Las escenas `.mvscene` (*Guardar como › Escena para compartir*) se pueden enseñar en cualquier página web con el visor
+web de myVisor3D, sin instalar nada. Pega esto en el HTML de la página y cambia `escena.mvscene` por la dirección de tu
+archivo:
+
+```html
+<script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.0.0/visor-web/myvisor3d.js"></script>
+<my-visor3d src="escena.mvscene"></my-visor3d>
+```
+
+El archivo puede estar en la misma web que la página o en GitHub (su enlace *Raw*); OneDrive y SharePoint no dejan leerlo
+desde otra web. La carpeta [`visor-web`](visor-web) tiene el visor completo y sus instrucciones
+([`LEEME.txt`](visor-web/LEEME.txt)). Su licencia (punto 2 bis) permite incrustarlo y alojarlo tal cual, sin coste, sin
+modificarlo ni venderlo.
+
 ## Creado por
 
 <picture>

@@ -1,0 +1,133 @@
+VISOR WEB DE ESCENAS .mvscene
+myVisor3D · (c) 2026 PabloYT
+
+Enseña en una página web una escena guardada con myVisor3D (Guardar como > Escena para compartir).
+Quien la visita la gira, la acerca, la ve por capas, en barro, por mapas o en UV, cambia la luz y
+maneja la animación. No se instala nada ni se descarga el archivo a mano.
+
+
+1. QUÉ SE SUBE A LA WEB
+-----------------------
+   myvisor3d.js              el visor
+   visor.html                página para incrustar con un iframe
+   hdri/                     los HDRI que ofrece el visor, además del de la escena
+   LICENSE.txt               licencia del visor
+   THIRD-PARTY-NOTICES.txt   licencias de los componentes de terceros: tiene que acompañar al visor
+   tus escenas .mvscene      donde quieras
+
+ejemplo.html y ejemplo.mvscene son una muestra: no hace falta subirlos.
+
+Tampoco hace falta subir el visor: está publicado en el repositorio oficial de descargas de myVisor3D y
+una página lo puede cargar desde ahí (apartado 2). Si prefieres tenerlo en tu web, súbelo tal cual
+(apartado 7).
+
+Los archivos del visor van juntos, en la misma carpeta (por ejemplo, visor-web/). Vale cualquier
+alojamiento de archivos: no necesita programas en el servidor ni bases de datos.
+
+
+2. INCRUSTAR UNA ESCENA
+-----------------------
+Con una etiqueta, en el HTML de tu página. El visor se carga del repositorio oficial de descargas: de
+tu parte solo hace falta la escena.
+
+   <script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.0.0/visor-web/myvisor3d.js"></script>
+   <my-visor3d src="escena.mvscene"></my-visor3d>
+
+Si has subido la carpeta del visor a tu web, el <script> apunta a ella:
+
+   <script type="module" src="visor-web/myvisor3d.js"></script>
+
+El <script> se pone una sola vez, aunque haya varias escenas. El visor ocupa el ancho disponible con
+proporción 16:9, y se cambia con CSS como una imagen:
+
+   <my-visor3d src="escena.mvscene" style="aspect-ratio: 1; max-width: 600px"></my-visor3d>
+
+Con un iframe, en las webs que no dejan poner <script> (gestores de contenidos, aulas virtuales):
+
+   <iframe src="https://tu-web/visor-web/visor.html?scene=escena.mvscene"
+           style="width: 100%; aspect-ratio: 16/9; border: 0"
+           title="Escena 3D" allow="fullscreen" loading="lazy"></iframe>
+
+La dirección de la escena es relativa a visor.html, o completa (https://...). visor.html tiene que estar en
+tu web: desde el repositorio de descargas no se abre como página.
+
+Atributos de <my-visor3d>:
+   src      la escena
+   poster   imagen mientras se descarga (si no, se usa la miniatura que lleva la escena)
+   state    cómo empieza a verse: el JSON de visor.state (apartado 4), entre comillas simples
+
+visor.html sin ?scene= deja abrir un .mvscene del equipo, sin enviarlo a ningún sitio: sirve para
+comprobar cómo se verá antes de publicarlo.
+
+
+3. ANTES DE PUBLICAR
+--------------------
+- No funciona con doble clic sobre el archivo: los navegadores solo cargan estos archivos desde una web
+  (https:// o un servidor en tu equipo, http://localhost).
+- Si la escena está en otro dominio que el visor, ese servidor tiene que permitirlo (CORS):
+     Access-Control-Allow-Origin: *
+  GitHub lo permite (el enlace «Raw» del archivo, en raw.githubusercontent.com). OneDrive y SharePoint
+  no: una escena guardada allí no se puede enseñar desde otra web.
+- El peso de la escena es lo que tarda en verse. Al guardarla se puede limitar el tamaño de las
+  texturas: 2048 px es suficiente para casi todo. En móviles el visor las reduce a 2048 px, o a 1024.
+- Si tu web usa una política de seguridad de contenido (CSP), tiene que admitir blob: en worker-src,
+  img-src y connect-src, y 'wasm-unsafe-eval' en script-src para los modelos comprimidos. Los estilos en
+  línea no hacen falta.
+- Lo que está dentro del .mvscene (modelo, texturas, HDRI) lo descarga quien visita la página, y se puede
+  extraer. Publica solo lo que sea tuyo o tenga una licencia que lo permita, y rellena el autor, la
+  licencia y los créditos al guardar: el visor los muestra en Información.
+
+
+4. GUARDAR CÓMO SE VE
+---------------------
+Lo que cambia quien mira la escena (cámara, luz, capas...) se pierde al recargar la página. Para una web
+en la que alguien deja el visor a punto y los demás lo ven así:
+
+   const visor = document.querySelector( 'my-visor3d' );
+   const estado = visor.state;       // cómo se ve ahora; null si aún no ha cargado
+   visor.state = estado;             // empieza así. Se puede poner antes o después de cargar
+   visor.state = null;               // como dice el archivo de la escena
+
+En el HTML, sin programar nada, con el atributo state. Las comillas simples que haya dentro del JSON se
+escriben &#39;, y los & como &amp;:
+
+   <my-visor3d src="escena.mvscene" state='{"version":1,"view":"clay"}'></my-visor3d>
+
+state es un objeto para JSON.stringify(), de 1 o 2 KB. Lleva la cámara, la vista, la malla, la luz,
+los focos, los fondos, las capas ocultas y la animación. Guárdalo y devuélvelo tal cual: lo que contiene
+puede cambiar de una versión a otra. Lo que no encaje con la escena (una capa que ya no está) se ignora.
+«Volver a la vista inicial» y «Como al abrirla» vuelven a ese estado.
+
+   visor.info                        // { title, author, license, ... } de la escena; null si no ha cargado
+   visor.addEventListener( 'load', ... )    // la escena ya se ve
+   visor.addEventListener( 'error', ... )   // event.detail: { code, place, reason }
+
+Si la escena la entrega un programa de tu servidor y no puede hacerlo, responde con un código de error y
+un JSON { "error": "el motivo" }: el visor enseña ese texto.
+
+
+5. NAVEGADORES
+--------------
+Chrome y Edge 110, Firefox 115 y Safari 16.4, o posteriores, en ordenador y en móvil, con WebGL2.
+Con muchas escenas en la misma página se mantienen abiertas 6 (2 en un móvil); las demás se vuelven a
+cargar al llegar a ellas.
+
+
+6. SI NO SE VE
+--------------
+El visor explica el motivo con un código:
+   E...   la escena no cumple el formato (docs/formato-escena/ESPECIFICACION.md lo detalla)
+   D901   el navegador no puede dibujar en 3D
+   D902   no hay memoria gráfica suficiente
+   D903   no se ha podido descargar: dirección, conexión o CORS
+
+
+7. LICENCIAS
+------------
+El visor es parte de myVisor3D y se rige por LICENSE.txt. Su punto 2 bis permite, sin coste, incrustarlo
+en cualquier web y alojar copias de esta carpeta, siempre que se use tal cual, vaya con LICENSE.txt y
+THIRD-PARTY-NOTICES.txt y no se venda. Los componentes de terceros (three.js y otros)
+tienen las suyas en THIRD-PARTY-NOTICES.txt. Los HDRI son de Poly Haven (https://polyhaven.com), con
+licencia CC0 1.0; aquí van reducidos a 1024 x 512.
+El visor no usa cookies, no pide datos y no se conecta a ningún sitio más que a donde estén estos
+archivos y la escena.
