@@ -19,8 +19,8 @@ dos últimas versiones publicadas.
 
 | Versión | Instalador | Portable |
 |---|---|---|
-| **4.8.3** (última) | [Setup-v4.8.3.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-Setup-v4.8.3.exe) | [v4.8.3-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-v4.8.3-win-x64.zip) |
-| 4.8.2 | [Setup-v4.8.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.2/myVisor3D-Setup-v4.8.2.exe) | [v4.8.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.2/myVisor3D-v4.8.2-win-x64.zip) |
+| **4.9.0** (última) | [Setup-v4.9.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-Setup-v4.9.0.exe) | [v4.9.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-v4.9.0-win-x64.zip) |
+| 4.8.3 | [Setup-v4.8.3.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-Setup-v4.8.3.exe) | [v4.8.3-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-v4.8.3-win-x64.zip) |
 | 4.7.9 | [Setup-v4.7.9.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.9/myVisor3D-Setup-v4.7.9.exe) | [v4.7.9-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.9/myVisor3D-v4.7.9-win-x64.zip) |
 | 4.6.2 | [Setup-v4.6.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-Setup-v4.6.2.exe) | [v4.6.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-v4.6.2-win-x64.zip) |
 | 4.5.1 | [Setup-v4.5.1.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.5.1/myVisor3D-Setup-v4.5.1.exe) | [v4.5.1-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.5.1/myVisor3D-v4.5.1-win-x64.zip) |
@@ -79,7 +79,7 @@ web de myVisor3D, sin instalar nada. Pega esto en el HTML de la página y cambia
 archivo:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.0.0/visor-web/myvisor3d.js"></script>
+<script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.1.0/visor-web/myvisor3d.js"></script>
 <my-visor3d src="escena.mvscene"></my-visor3d>
 ```
 
