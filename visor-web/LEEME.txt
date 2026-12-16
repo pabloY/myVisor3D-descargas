@@ -1,9 +1,12 @@
-VISOR WEB DE ESCENAS .mvscene
+VISOR WEB DE ESCENAS .mvscene Y GIRATORIOS .mvspin
 myVisor3D · (c) 2026 PabloYT
 
 Enseña en una página web una escena guardada con myVisor3D (Guardar como > Escena para compartir).
 Quien la visita la gira, la acerca, la ve por capas, en barro, por mapas o en UV, cambia la luz y
 maneja la animación. No se instala nada ni se descarga el archivo a mano.
+
+También enseña giratorios .mvspin (Guardar como > Giratorio de myVisor3D): imágenes del modelo dando
+una vuelta, que se giran arrastrando. Llevan solo las imágenes, no el modelo, y no necesitan WebGL.
 
 
 1. QUÉ SE SUBE A LA WEB
@@ -14,8 +17,9 @@ maneja la animación. No se instala nada ni se descarga el archivo a mano.
    LICENSE.txt               licencia del visor
    THIRD-PARTY-NOTICES.txt   licencias de los componentes de terceros: tiene que acompañar al visor
    tus escenas .mvscene      donde quieras
+   y giratorios .mvspin
 
-ejemplo.html y ejemplo.mvscene son una muestra: no hace falta subirlos.
+ejemplo.html, ejemplo.mvscene y ejemplo.mvspin son una muestra: no hace falta subirlos.
 
 Tampoco hace falta subir el visor: está publicado en el repositorio oficial de descargas de myVisor3D y
 una página lo puede cargar desde ahí (apartado 2). Si prefieres tenerlo en tu web, súbelo tal cual
@@ -30,11 +34,16 @@ alojamiento de archivos: no necesita programas en el servidor ni bases de datos.
 Con una etiqueta, en el HTML de tu página. El visor se carga del repositorio oficial de descargas: de
 tu parte solo hace falta la escena.
 
-   <script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.1.0/visor-web/myvisor3d.js"></script>
+   <script type="module" src="https://pabloy.github.io/myVisor3D-descargas/visor-web/myvisor3d.js"></script>
    <my-visor3d src="escena.mvscene"></my-visor3d>
 
-Una escena cifrada (la casilla «Cifrar» al guardarla) se incrusta igual, pero necesita el visor 1.1.0 o
-posterior: con visor-1.0.0 no se abre.
+Esa dirección oficial no lleva número de versión y sirve siempre el último visor, que abre todo lo
+anterior (apartado 8): las páginas no hay que tocarlas cuando sale uno nuevo. Una copia del visor
+alojada en otra web no se actualiza sola.
+
+Una escena cifrada (la casilla «Cifrar» al guardarla) se incrusta igual. Un giratorio, también:
+
+   <my-visor3d src="giratorio.mvspin"></my-visor3d>
 
 Si has subido la carpeta del visor a tu web, el <script> apunta a ella:
 
@@ -55,11 +64,11 @@ La dirección de la escena es relativa a visor.html, o completa (https://...). v
 tu web: desde el repositorio de descargas no se abre como página.
 
 Atributos de <my-visor3d>:
-   src      la escena
+   src      la escena o el giratorio
    poster   imagen mientras se descarga (si no, se usa la miniatura que lleva la escena)
    state    cómo empieza a verse: el JSON de visor.state (apartado 4), entre comillas simples
 
-visor.html sin ?scene= deja abrir un .mvscene del equipo, sin enviarlo a ningún sitio: sirve para
+visor.html sin ?scene= deja abrir un .mvscene o un .mvspin del equipo, sin enviarlo a ningún sitio: sirve para
 comprobar cómo se verá antes de publicarlo.
 
 
@@ -104,6 +113,10 @@ los focos, los fondos, las capas ocultas y la animación. Guárdalo y devuélvel
 puede cambiar de una versión a otra. Lo que no encaje con la escena (una capa que ya no está) se ignora.
 «Volver a la vista inicial» y «Como al abrirla» vuelven a ese estado.
 
+En un giratorio, state dice la vista, la imagen y la altura con que empieza (la tecla Inicio vuelve a él):
+
+   <my-visor3d src="giratorio.mvspin" state='{"version":1,"view":"clay","frame":12,"row":0}'></my-visor3d>
+
    visor.info                        // { title, author, license, ... } de la escena; null si no ha cargado
    visor.addEventListener( 'load', ... )    // la escena ya se ve
    visor.addEventListener( 'error', ... )   // event.detail: { code, place, reason }
@@ -114,19 +127,24 @@ un JSON { "error": "el motivo" }: el visor enseña ese texto.
 
 5. NAVEGADORES
 --------------
-Chrome y Edge 110, Firefox 115 y Safari 16.4, o posteriores, en ordenador y en móvil, con WebGL2.
-Con muchas escenas en la misma página se mantienen abiertas 6 (2 en un móvil); las demás se vuelven a
-cargar al llegar a ellas.
+Chrome y Edge 110, Firefox 115 y Safari 16.4, o posteriores, en ordenador y en móvil, con WebGL2 (un
+giratorio no lo necesita). Con muchas escenas en la misma página se mantienen abiertas 6 (2 en un
+móvil); las demás se vuelven a cargar al llegar a ellas. Los giratorios no cuentan.
 
 
 6. SI NO SE VE
 --------------
 El visor explica el motivo con un código:
    E...   la escena no cumple el formato (docs/formato-escena/ESPECIFICACION.md lo detalla)
-   E110   escena cifrada de una versión que este visor no conoce: hace falta uno más nuevo
+   E110   escena cifrada de una versión que este visor no conoce: el de la dirección oficial aún no se
+          ha actualizado (espera unos minutos y recarga) o es una copia antigua del visor
    E111   escena cifrada dañada
    E112   escena cifrada cortada: falta el final del archivo
-   D901   el navegador no puede dibujar en 3D
+   E7..   el giratorio no cumple el formato (docs/formato-escena/GIRATORIO.md lo detalla):
+          E701 spin.json no se puede leer, E702 formato o versión desconocidos, E703 falta un dato
+          obligatorio, E704 un dato no válido, E705 falta una imagen, E706 una imagen no se puede leer,
+          E707 una imagen de otro tamaño, E708 el número de imágenes no cuadra, E709 pasa de los límites
+   D901   el navegador no puede dibujar en 3D (no pasa con un giratorio)
    D902   no hay memoria gráfica suficiente
    D903   no se ha podido descargar: dirección, conexión o CORS
    D904   escena cifrada en una página sin https://
@@ -141,3 +159,12 @@ tienen las suyas en THIRD-PARTY-NOTICES.txt. Los HDRI son de Poly Haven (https:/
 licencia CC0 1.0; aquí van reducidos a 1024 x 512.
 El visor no usa cookies, no pide datos y no se conecta a ningún sitio más que a donde estén estos
 archivos y la escena.
+
+
+8. COMPATIBILIDAD ENTRE VERSIONES
+---------------------------------
+Todas las páginas cargan el último visor desde la misma dirección. Por eso es norma que cada visor
+nuevo abra, sin cambios, todo lo anterior: las escenas .mvscene 0.1, las escenas cifradas de la
+versión 1, los giratorios .mvspin 0.1 y el atributo state con "version": 1. Tampoco puede quitar los
+atributos src, poster y state ni cambiar lo que significan. Antes de publicar un visor se comprueba
+con el visor construido (tools/test_visor_compatible.mjs).

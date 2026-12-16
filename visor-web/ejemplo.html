@@ -33,6 +33,13 @@
 &lt;my-visor3d src="escena.mvscene">&lt;/my-visor3d></pre>
 	<p>El visor ocupa el ancho disponible con proporción 16:9. Se cambia con CSS, como una imagen.</p>
 
+	<h2>Un giratorio</h2>
+	<figure>
+		<my-visor3d src="ejemplo.mvspin"></my-visor3d>
+		<figcaption>Un giratorio .mvspin son imágenes del modelo desde muchos ángulos: se gira arrastrando y no necesita WebGL.</figcaption>
+	</figure>
+	<pre>&lt;my-visor3d src="giratorio.mvspin">&lt;/my-visor3d></pre>
+
 	<h2>Con un iframe</h2>
 	<p>Para las webs que no dejan poner <code>&lt;script></code> pero sí incrustar otra página:</p>
 	<iframe src="visor.html?scene=ejemplo.mvscene" title="Escena 3D de ejemplo" allow="fullscreen" loading="lazy"></iframe>

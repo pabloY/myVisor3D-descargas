@@ -17,14 +17,14 @@
 </style>
 </head>
 <body>
-<!-- Página para incrustar una escena con un iframe: visor.html?scene=escena.mvscene
-     Sin scene, deja abrir un .mvscene del equipo (no se envía a ningún sitio) -->
+<!-- Página para incrustar una escena con un iframe: visor.html?scene=escena.mvscene (o un giratorio: ?scene=giratorio.mvspin)
+     Sin scene, deja abrir un .mvscene o un .mvspin del equipo (no se envía a ningún sitio) -->
 <my-visor3d></my-visor3d>
 <div id="choose" hidden>
 	<label>
-		<strong>Arrastra aquí un archivo .mvscene</strong><br>o haz clic para elegirlo<br>
+		<strong>Arrastra aquí un archivo .mvscene o .mvspin</strong><br>o haz clic para elegirlo<br>
 		<small>Se abre en este navegador; no se envía a ningún sitio.</small>
-		<input type="file" accept=".mvscene">
+		<input type="file" accept=".mvscene,.mvspin">
 	</label>
 </div>
 <script type="module" src="myvisor3d.js"></script>
