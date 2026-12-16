@@ -19,8 +19,8 @@ dos últimas versiones publicadas.
 
 | Versión | Instalador | Portable |
 |---|---|---|
-| **4.9.1** (última) | [Setup-v4.9.1.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.1/myVisor3D-Setup-v4.9.1.exe) | [v4.9.1-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.1/myVisor3D-v4.9.1-win-x64.zip) |
-| 4.9.0 | [Setup-v4.9.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-Setup-v4.9.0.exe) | [v4.9.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.0/myVisor3D-v4.9.0-win-x64.zip) |
+| **4.10.0** (última) | [Setup-v4.10.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.10.0/myVisor3D-Setup-v4.10.0.exe) | [v4.10.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.10.0/myVisor3D-v4.10.0-win-x64.zip) |
+| 4.9.1 | [Setup-v4.9.1.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.1/myVisor3D-Setup-v4.9.1.exe) | [v4.9.1-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.9.1/myVisor3D-v4.9.1-win-x64.zip) |
 | 4.8.3 | [Setup-v4.8.3.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-Setup-v4.8.3.exe) | [v4.8.3-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.8.3/myVisor3D-v4.8.3-win-x64.zip) |
 | 4.7.9 | [Setup-v4.7.9.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.9/myVisor3D-Setup-v4.7.9.exe) | [v4.7.9-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.7.9/myVisor3D-v4.7.9-win-x64.zip) |
 | 4.6.2 | [Setup-v4.6.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-Setup-v4.6.2.exe) | [v4.6.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.6.2/myVisor3D-v4.6.2-win-x64.zip) |
@@ -75,14 +75,18 @@ mover focos; ajustar y sustituir texturas por material y tile UDIM; ver el model
 
 ## Visor web para incrustar escenas
 
-Las escenas `.mvscene` (*Guardar como › Escena para compartir*) se pueden enseñar en cualquier página web con el visor
-web de myVisor3D, sin instalar nada. Pega esto en el HTML de la página y cambia `escena.mvscene` por la dirección de tu
+Las escenas `.mvscene` (*Guardar como › Escena para compartir*) y los giratorios `.mvspin` (*Guardar como › Giratorio de
+myVisor3D*: imágenes del modelo dando una vuelta, sin el modelo) se pueden enseñar en cualquier página web con el visor web
+de myVisor3D, sin instalar nada. Pega esto en el HTML de la página y cambia `escena.mvscene` por la dirección de tu
 archivo:
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/gh/pabloY/myVisor3D-descargas@visor-1.1.0/visor-web/myvisor3d.js"></script>
+<script type="module" src="https://pabloy.github.io/myVisor3D-descargas/visor-web/myvisor3d.js"></script>
 <my-visor3d src="escena.mvscene"></my-visor3d>
 ```
+
+Esa dirección sirve siempre el último visor, que abre también todo lo guardado con versiones anteriores: no hay que
+cambiarla cuando sale uno nuevo.
 
 El archivo puede estar en la misma web que la página o en GitHub (su enlace *Raw*); OneDrive y SharePoint no dejan leerlo
 desde otra web. La carpeta [`visor-web`](visor-web) tiene el visor completo y sus instrucciones
