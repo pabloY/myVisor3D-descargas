@@ -7,6 +7,8 @@ maneja la animación. No se instala nada ni se descarga el archivo a mano.
 
 También enseña giratorios .mvspin (Guardar como > Giratorio de myVisor3D): imágenes del modelo dando
 una vuelta, que se giran arrastrando. Llevan solo las imágenes, no el modelo, y no necesitan WebGL.
+Pueden llevar varias vistas: final, barro y los mapas que se eligieron al guardarlo. Barro y los mapas
+se pueden ver con la malla encima, si se guardaron con ella.
 
 
 1. QUÉ SE SUBE A LA WEB
@@ -113,7 +115,9 @@ los focos, los fondos, las capas ocultas y la animación. Guárdalo y devuélvel
 puede cambiar de una versión a otra. Lo que no encaje con la escena (una capa que ya no está) se ignora.
 «Volver a la vista inicial» y «Como al abrirla» vuelven a ese estado.
 
-En un giratorio, state dice la vista, la imagen y la altura con que empieza (la tecla Inicio vuelve a él):
+En un giratorio, state dice la vista, la imagen y la altura con que empieza y, con "wireframe":true, si
+se ve la malla (la tecla Inicio vuelve a él). La imagen se cuenta en la vuelta entera, aunque la vista
+lleve menos:
 
    <my-visor3d src="giratorio.mvspin" state='{"version":1,"view":"clay","frame":12,"row":0}'></my-visor3d>
 
@@ -165,6 +169,6 @@ archivos y la escena.
 ---------------------------------
 Todas las páginas cargan el último visor desde la misma dirección. Por eso es norma que cada visor
 nuevo abra, sin cambios, todo lo anterior: las escenas .mvscene 0.1, las escenas cifradas de la
-versión 1, los giratorios .mvspin 0.1 y el atributo state con "version": 1. Tampoco puede quitar los
-atributos src, poster y state ni cambiar lo que significan. Antes de publicar un visor se comprueba
+versión 1, los giratorios .mvspin 0.1 y 0.2 y el atributo state con "version": 1. Tampoco puede quitar
+los atributos src, poster y state ni cambiar lo que significan. Antes de publicar un visor se comprueba
 con el visor construido (tools/test_visor_compatible.mjs).
