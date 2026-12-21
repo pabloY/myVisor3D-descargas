@@ -82,8 +82,11 @@ comprobar cómo se verá antes de publicarlo.
   sin s, el navegador no deja descifrarla. Las escenas sin cifrar se ven en las dos.
 - Si la escena está en otro dominio que el visor, ese servidor tiene que permitirlo (CORS):
      Access-Control-Allow-Origin: *
-  GitHub lo permite (el enlace «Raw» del archivo, en raw.githubusercontent.com). OneDrive y SharePoint
-  no: una escena guardada allí no se puede enseñar desde otra web.
+  GitHub lo permite (el enlace «Raw» del archivo, en raw.githubusercontent.com). También gitlab.com, con la
+  dirección de la página del archivo (https://gitlab.com/.../-/blob/main/escena.mvscene): el visor busca el
+  archivo solo. GitLab da unas 60 descargas por hora a cada conexión a Internet, y todo un centro suele ser una
+  sola: si la van a ver muchos a la vez, mejor GitHub. OneDrive y SharePoint no lo permiten: una escena
+  guardada allí no se puede enseñar desde otra web.
 - El peso de la escena es lo que tarda en verse. Al guardarla se puede limitar el tamaño de las
   texturas: 2048 px es suficiente para casi todo. En móviles el visor las reduce a 2048 px, o a 1024.
 - Si tu web usa una política de seguridad de contenido (CSP), tiene que admitir blob: en worker-src,
