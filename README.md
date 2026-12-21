@@ -19,7 +19,8 @@ dos últimas versiones publicadas.
 
 | Versión | Instalador | Portable |
 |---|---|---|
-| **4.13.2** (última) | [Setup-v4.13.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.2/myVisor3D-Setup-v4.13.2.exe) | [v4.13.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.2/myVisor3D-v4.13.2-win-x64.zip) |
+| **4.14.0** (última) | [Setup-v4.14.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.14.0/myVisor3D-Setup-v4.14.0.exe) | [v4.14.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.14.0/myVisor3D-v4.14.0-win-x64.zip) |
+| 4.13.2 | [Setup-v4.13.2.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.2/myVisor3D-Setup-v4.13.2.exe) | [v4.13.2-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.2/myVisor3D-v4.13.2-win-x64.zip) |
 | 4.13.1 | [Setup-v4.13.1.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.1/myVisor3D-Setup-v4.13.1.exe) | [v4.13.1-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.1/myVisor3D-v4.13.1-win-x64.zip) |
 | 4.13.0 | [Setup-v4.13.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.0/myVisor3D-Setup-v4.13.0.exe) | [v4.13.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.13.0/myVisor3D-v4.13.0-win-x64.zip) |
 | 4.12.0 | [Setup-v4.12.0.exe](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.12.0/myVisor3D-Setup-v4.12.0.exe) | [v4.12.0-win-x64.zip](https://github.com/pabloY/myVisor3D-descargas/releases/download/v4.12.0/myVisor3D-v4.12.0-win-x64.zip) |
@@ -93,7 +94,7 @@ archivo:
 Esa dirección sirve siempre el último visor, que abre también todo lo guardado con versiones anteriores: no hay que
 cambiarla cuando sale uno nuevo.
 
-El archivo puede estar en la misma web que la página o en GitHub (su enlace *Raw*); OneDrive y SharePoint no dejan leerlo
+El archivo puede estar en la misma web que la página o en GitHub (su enlace *Raw*) o GitLab (la página del archivo); OneDrive y SharePoint no dejan leerlo
 desde otra web. La carpeta [`visor-web`](visor-web) tiene el visor completo y sus instrucciones
 ([`LEEME.txt`](visor-web/LEEME.txt)). Su licencia (punto 2 bis) permite incrustarlo y alojarlo tal cual, sin coste, sin
 modificarlo ni venderlo.
